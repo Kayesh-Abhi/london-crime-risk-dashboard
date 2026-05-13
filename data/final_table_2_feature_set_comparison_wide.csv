@@ -1,0 +1,4 @@
+feature_set,elastic_net_mae,random_forest_mae,elastic_net_rmse,random_forest_rmse,elastic_net_mean_poisson_deviance,random_forest_mean_poisson_deviance,elastic_net_precision_at_10,random_forest_precision_at_10,rf_minus_en_mae,rf_minus_en_precision_at_10
+A_context_only,4.705449,2.974831,15.968492,8.865008,6.740186,2.057774,0.331947,0.653153,-1.730618,0.321206
+B_context_plus_accessibility,4.351611,2.675106,15.382476,6.887784,5.469084,1.673662,0.416493,0.695946,-1.676505,0.279453
+C_full_with_temporal,2.143568,2.097056,4.024003,3.701896,1.07996,1.03445,0.777893,0.781532,-0.046512,0.003639

@@ -1,0 +1,8 @@
+item,value
+target_month,2024-12
+num_lsoas,4807
+num_hotspots,481
+hotspot_threshold_predicted_rate,12.500553054240243
+observed_mean_rate,7.581072925277826
+predicted_mean_rate,8.06885460820671
+mean_absolute_error_this_month,2.1001146129419657

@@ -1,0 +1,2 @@
+selected_model,reason_for_selection,best_n_estimators,best_max_depth,best_min_samples_leaf,best_max_features,avg_validation_mae,avg_validation_rmse,avg_validation_mean_poisson_deviance,avg_validation_precision_at_10,final_test_mae,final_test_rmse,final_test_mean_poisson_deviance,final_test_precision_at_10
+Random Forest,"Best overall across MAE, RMSE, mean Poisson deviance, and strong Precision@10",200,20.0,1,sqrt,2.082521,3.612623,1.009691,0.769751,2.097056,3.701896,1.03445,0.781532

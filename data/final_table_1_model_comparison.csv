@@ -1,0 +1,6 @@
+model,mae,rmse,mean_poisson_deviance,precision_at_10,rank_mae,rank_rmse,rank_mean_poisson_deviance,rank_precision_at_10,average_rank,selected_as_final_model
+Random Forest,2.097056,3.701896,1.03445,0.781532,1.0,1.0,1.0,2.0,1.25,Yes
+Elastic Net,2.143568,4.024003,1.07996,0.777893,2.0,2.0,2.0,4.0,2.5,No
+XGBoost,2.163601,4.756464,1.087335,0.781705,3.0,3.0,3.0,1.0,2.5,No
+LightGBM,2.177454,4.766242,1.094964,0.781358,4.0,4.0,4.0,3.0,3.75,No
+Seasonal Naive,2.883452,4.857035,2.675548,0.686071,5.0,5.0,5.0,5.0,5.0,No
