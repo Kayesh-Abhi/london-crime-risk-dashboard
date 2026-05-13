@@ -1,6 +1,7 @@
 # London Crime Risk Forecasting Dashboard
 
 This repository contains a Streamlit dashboard for an MSc Data Science dissertation project: **Spatio-Temporal Urban Crime Prediction and Hotspot Detection in London Using Interpretable Machine Learning**.
+Dashboard link: https://london-crime-risk-dashboard.streamlit.app/
 
 ## Project overview
 
