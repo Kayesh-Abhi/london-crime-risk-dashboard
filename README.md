@@ -1,64 +1,54 @@
-# London Crime Risk Forecasting Dashboard
+# Forecasting recorded crime across London neighbourhoods
 
-This repository contains a Streamlit dashboard for an MSc Data Science dissertation project: **Spatio-Temporal Urban Crime Prediction and Hotspot Detection in London Using Interpretable Machine Learning**.
-Dashboard link: https://london-crime-risk-dashboard.streamlit.app/
+How much does recent crime history improve a forecast for the following month? In the 2024 comparison, the Random Forest's mean absolute error was **2.097 recorded crimes per 1,000 residents**, compared with **2.883** for a forecast that repeated the same month of the previous year. That is a **27.3% reduction in error**.
 
-## Project overview
+This Streamlit dashboard accompanies Kayesh Abhisheka's MSc Data Science dissertation at the University of East London, *Spatio-Temporal Urban Crime Prediction and Hotspot Detection in London Using Interpretable Machine Learning*. The app reads saved predictions and evaluation tables. You can explore the results without fitting a model.
 
-The project predicts monthly recorded crime risk across London Lower Layer Super Output Areas (LSOAs). It compares several machine learning models and presents the final Random Forest model through performance metrics, feature importance, hotspot tables, and December 2024 map outputs.
+[Open the dashboard](https://london-crime-risk-dashboard.streamlit.app/) · [Compare the five models](data/final_table_1_model_comparison.csv) · [Inspect the forecasts](data/random_forest_final_test_predictions.csv)
 
-## Data sources used in the dissertation
+## Study design
 
-- Metropolitan Police Service recorded crime data
-- ONS population estimates
-- Census 2021 economic activity data
-- Index of Multiple Deprivation 2019
-- Public Transport Accessibility Level data
-- ONS geography lookup and boundary files
+The analytical panel contained 230,736 neighbourhood-months across 4,807 London Lower Layer Super Output Areas (LSOAs), from January 2021 to December 2024. Recorded crime counts from the Metropolitan Police were divided by ONS resident population estimates. Census indicators, the 2019 Index of Multiple Deprivation and public transport accessibility were aligned to 2021 neighbourhood boundaries. Areas without reliable contextual matches were excluded.
 
-## Models compared
+The exploratory analysis examined monthly trends and the long upper tail of neighbourhood crime rates. High values in central London matter both to the error measures and to the interpretation of the maps.
 
-- Seasonal naive baseline
-- Elastic Net
-- Random Forest
-- XGBoost
-- LightGBM
+Each forecast used earlier observations for the same neighbourhood, including the previous month, the same month a year earlier and three- and six-month rolling means shifted back one month. Four expanding training windows each preceded a three-month validation block in 2023. After tuning, the models were fitted using the development period through December 2023 and compared on month-ahead forecasts across 2024. Later test months could use earlier observed test months as history.
 
-## Final selected model
+## What the comparison showed
 
-Random Forest was selected as the final model.
+| Forecast | Mean absolute error per 1,000 | Monthly top-decile precision |
+| --- | ---: | ---: |
+| Same month last year | 2.883 | 68.6% |
+| Elastic Net | 2.144 | 77.8% |
+| Random Forest | 2.097 | 78.2% |
+| XGBoost | 2.164 | 78.2% |
+| LightGBM | 2.177 | 78.1% |
 
-| Metric | 2024 holdout result |
-|---|---:|
-| MAE | 2.097 |
-| RMSE | 3.702 |
-| Mean Poisson Deviance | 1.034 |
-| Precision@10 | 0.782 |
+The Random Forest had the lowest absolute error, root mean squared error (3.702) and mean Poisson deviance (1.034). XGBoost had a slightly higher hotspot precision before rounding. Each month, the top decile contained 481 neighbourhoods. Precision measures how many of the predicted 481 also appeared in the observed 481, averaged across months. [Full evaluation table](data/final_table_1_model_comparison.csv)
 
-## Dashboard features
+With context, accessibility and calendar features, the Random Forest's mean absolute error was 2.675. Adding recent crime history brought it down to 2.097. The preceding six-month mean ranked first under permutation importance. These comparisons describe predictive information. They cannot establish what caused crime to change. [Feature-set comparison](data/final_table_2_feature_set_comparison_wide.csv) · [Permutation importance](data/rf_explainability_permutation_importance.csv)
 
-- Final model performance cards
-- Model comparison chart
-- Feature set comparison chart
-- Monthly observed vs predicted crime-rate trend
-- Feature importance and permutation importance charts
-- December 2024 observed, predicted, and hotspot map outputs
-- Hotspot table with borough filtering
-- Ethics and limitations section
+## Reading the dashboard
 
-## How to run locally
+Select a borough to compare its monthly observed and predicted rates. Select a test month to inspect its highest-ranked neighbourhoods. The three map images show **December 2024**. They stay fixed when the month or borough selection changes.
 
-```bash
-python3 -m venv venv
-source venv/bin/activate
-pip install -r requirements.txt
-streamlit run app.py
+![London neighbourhoods in the highest tenth of predicted recorded crime rates in December 2024](assets/map_predicted_hotspots_top10pct.png)
+
+[Observed rate map](assets/map_observed_crime_rate.png) · [Predicted rate map](assets/map_predicted_crime_rate.png)
+
+## Run the results viewer
+
+From the repository root, in an activated Python virtual environment, run:
+
+```sh
+python -m pip install -r requirements.txt
+python -m streamlit run app.py
 ```
 
-## Skills demonstrated
+[app.py](app.py) loads the CSVs in [data](data) and images in [assets](assets). [requirements.txt](requirements.txt) lists Streamlit, pandas and Plotly without version pins. The published prediction table is sufficient to recalculate the Random Forest's holdout error and monthly top-decile overlap. Rebuilding the full experiment requires the upstream inputs and preparation and training scripts.
 
-Python, Pandas, machine learning, model evaluation, time-aware validation, geospatial analysis, dashboard development, explainable ML, and ethical interpretation of predictive analytics.
+## Interpreting the results
 
-## Limitations
+Recorded offences depend on reporting and police recording practices. Resident population is an imperfect measure of exposure in commuter, shopping and visitor districts. A high rate on this map cannot establish an individual's risk. The study evaluates future months in the same neighbourhoods. A different city, a later period or real-time deployment would require fresh validation, including checks on when input data became available.
 
-This dashboard predicts recorded crime risk, not true crime. Recorded crime can be influenced by reporting behaviour, police recording practices, and denominator issues in high-footfall areas such as central London and transport hubs.
+A useful next experiment would compare the existing temporal features with past rates in neighbouring areas, using the same temporal folds and seasonal benchmark.
